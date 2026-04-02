@@ -94,3 +94,13 @@ Include token in header:
 ```
 Authorization: Bearer <token>
 ```
+## Assumptions
+- MySQL is available locally on default port 3306
+- Default server port is 8080
+- JWT token must be sent for all protected APIs
+- Soft delete is used to preserve historical financial data
+
+## Tradeoffs Considered
+- MySQL chosen over in-memory databases for persistent storage
+- Soft delete used instead of hard delete for audit/history retention
+- Role-based authorization enforced at backend layer using Spring Security
